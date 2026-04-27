@@ -1,6 +1,38 @@
 version: "3.9"
 
 services:
+  # ── Flask Backend ────────────────────────────────────────────
+  backend:
+    image: kaushik21k/crowd_management:latest
+    # Or build locally:
+    # build: .
+    container_name: crowd_backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      DB_URL: mysql+pymysql://crowd_user:crowd_pass@mysql/crowd_management
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      FLASK_DEBUG: "false"
+      PORT: "5000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # ── Dashboard (serve static files) ───────────────────────────
+  dashboard:
+    image: nginx:alpine
+    container_name: crowd_dashboard
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    volumes:
+      - ./dashboard:/usr/share/nginx/html:ro
+
+  # ── MySQL ────────────────────────────────────────────────────
   mysql:
     image: mysql:8.0
     container_name: crowd_mysql
@@ -20,13 +52,13 @@ services:
       timeout: 20s
       retries: 10
 
+  # ── Redis ────────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
     container_name: crowd_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
-    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
     volumes:
       - redis_data:/data
 
