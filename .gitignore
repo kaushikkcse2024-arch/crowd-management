@@ -1,0 +1,45 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.spec
+
+# ── Virtual environments ─────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Environment secrets (NEVER commit real credentials) ──────
+.env
+backend/.env
+
+# ── Database (SQLite auto-generated) ─────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── YOLO model weights (large files, auto-downloaded) ────────
+*.pt
+*.onnx
+*.engine
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── OS files ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / editors ────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
